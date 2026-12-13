@@ -10,7 +10,7 @@
     d.documents.forEach(function(doc){var f=doc.fields||{};
       var g=function(k){return f[k]&&f[k].stringValue?f[k].stringValue:'';};
       var el=document.createElement('article');el.className='card';el.dataset.cat=g('category');
-      el.innerHTML='<span class="tag"></span><h3></h3><p></p><small>মাদিনা নিউজ ডেস্ক</small>';
+      el.innerHTML=(g('image')?'<img src="'+g('image')+'" style="width:100%;border-radius:12px">':'')+'<span class="tag"></span><h3></h3><p></p><small>মাদিনা নিউজ ডেস্ক</small>';
       el.querySelector('.tag').textContent=g('category')+(g('upazila')?' • '+g('upazila'):'');
       el.querySelector('h3').textContent=g('title');
       el.querySelector('p').textContent=g('body');
