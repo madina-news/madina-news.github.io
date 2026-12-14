@@ -218,34 +218,57 @@ auth.onAuthStateChanged(function(user){
 <input id="nTitle" placeholder="শিরোনাম" style="width:100%;padding:12px;margin:6px 0">
 <select id="nCat" style="width:100%;padding:12px;margin:6px 0"><option>সিলেট</option><option>সারাদেশ</option><option>রাজনীতি</option><option>অর্থনীতি</option><option>খেলাধুলা</option><option>বিনোদন</option><option>প্রবাস</option><option>ধর্ম</option><option>মতামত</option></select>
 <select id="nUpa" style="width:100%;padding:12px;margin:6px 0"><option value="">উপজেলা (ঐচ্ছিক)</option><option>সিলেট সদর</option><option>বালাগঞ্জ</option><option>বিয়ানীবাজার</option><option>বিশ্বনাথ</option><option>কোম্পানীগঞ্জ</option><option>দক্ষিণ সুরমা</option><option>ফেঞ্চুগঞ্জ</option><option>গোলাপগঞ্জ</option><option>গোয়াইনঘাট</option><option>জৈন্তাপুর</option><option>কানাইঘাট</option><option>ওসমানীনগর</option><option>জকিগঞ্জ</option></select>
-<input id="nImg" placeholder="ছবির লিংক (ঐচ্ছিক)" style="width:100%;padding:12px;margin:6px 0">
+<label>ছবি (মোবাইল/কম্পিউটার থেকে বেছে নিন)</label><input id="nFile" type="file" accept="image/*">
+<input id="nImg" placeholder="অথবা ছবির লিংক (ঐচ্ছিক)" style="width:100%;padding:12px;margin:6px 0">
+<img id="nPrev" alt="" style="display:none;max-width:100%;max-height:240px;border-radius:12px">
+<button type="button" id="nNoImg" class="ghost small" style="display:none">ছবি বাদ দিন</button>
 <textarea id="nBody" placeholder="খবরের বিস্তারিত" rows="6" style="width:100%;padding:12px;margin:6px 0"></textarea>
 <button id="nSave" style="background:#075e35;color:#fff;padding:12px 22px;border:0;border-radius:12px;font-weight:800">প্রকাশ করুন</button>
 <div id="newsList"></div></div>
 <script>
-(function(){var editId=null;
-function loadNews(){if(!window.firebase||!firebase.apps.length)return;
- firebase.firestore().collection('news').limit(100).get().then(function(s){
+(function(){var editId=null,picked='',busy=false;
+function col(){return firebase.firestore().collection('news');}
+function preview(src){var p=$('nPrev');p.style.display=src?'block':'none';$('nNoImg').style.display=src?'inline-block':'none';if(src)p.src=src;else p.removeAttribute('src');}
+function direct(u){var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1200':u;}
+function reset(){editId=null;picked='';['nTitle','nBody','nImg','nFile'].forEach(function(i){$(i).value='';});$('nUpa').value='';preview('');$('nSave').textContent='প্রকাশ করুন';}
+$('nFile').onchange=function(){var f=this.files[0];if(!f)return;busy=true;
+ var img=new Image(),u=URL.createObjectURL(f);
+ img.onload=function(){var max=900,q=0.8,out,c=document.createElement('canvas');
+  for(var i=0;i<12;i++){var k=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+   var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+   out=c.toDataURL('image/jpeg',q);if(out.length<120000)break;if(q>0.5)q-=0.1;else max=Math.round(max*0.85);}
+  URL.revokeObjectURL(u);picked=out;busy=false;$('nImg').value='';preview(out);};
+ img.onerror=function(){busy=false;alert('এই ছবিটি পড়া যায়নি। JPG বা PNG ছবি দিন।');};
+ img.src=u;};
+$('nImg').oninput=function(){picked='';$('nFile').value='';preview(direct(this.value.trim()));};
+$('nNoImg').onclick=function(){picked='';$('nImg').value='';$('nFile').value='';preview('');};
+$('nPrev').onerror=function(){if($('nImg').value)alert('এই লিংকে সরাসরি ছবি নেই। নিচের বদলে ফাইল থেকে ছবি বেছে নিন।');};
+function loadNews(){
+ col().orderBy('createdAt','desc').limit(100).get().then(function(s){
   var h='';s.forEach(function(doc){var d=doc.data();
-   h+='<div style="border-top:1px solid #ddd;padding:10px 0"><b>'+(d.title||'')+'</b> '+(d.category||'')+
-   ' <button data-edit="'+doc.id+'">সংশোধন</button> <button data-delnews="'+doc.id+'">ডিলিট</button></div>';});
-  document.getElementById('newsList').innerHTML=h||'এখনো কোনো খবর নেই';
-  document.querySelectorAll('[data-delnews]').forEach(function(b){b.onclick=function(){if(confirm('ডিলিট করবেন?'))firebase.firestore().collection('news').doc(b.dataset.delnews).delete().then(loadNews);};});
-  document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){firebase.firestore().collection('news').doc(b.dataset.edit).get().then(function(doc){var d=doc.data();editId=doc.id;
-   document.getElementById('nTitle').value=d.title||'';document.getElementById('nCat').value=d.category||'সিলেট';
-   document.getElementById('nUpa').value=d.upazila||'';document.getElementById('nImg').value=d.image||'';document.getElementById('nBody').value=d.body||'';});};});
- });}
-document.getElementById('nSave').onclick=function(){
- var data={title:document.getElementById('nTitle').value.trim(),category:document.getElementById('nCat').value,
- upazila:document.getElementById('nUpa').value,image:document.getElementById('nImg').value.trim(),body:document.getElementById('nBody').value.trim(),
- createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+   h+='<div style="border-top:1px solid #ddd;padding:10px 0"><b>'+esc(d.title)+'</b> '+esc(d.category)+
+   '<br><a href="./?news='+doc.id+'" target="_blank">খবর দেখুন</a> <button data-link="'+doc.id+'">লিংক কপি</button> <button data-edit="'+doc.id+'">সংশোধন</button> <button data-delnews="'+doc.id+'">ডিলিট</button></div>';});
+  $('newsList').innerHTML=h||'এখনো কোনো খবর নেই';
+  document.querySelectorAll('[data-link]').forEach(function(b){b.onclick=function(){var u=new URL('./?news='+b.dataset.link,location.href).href;
+   navigator.clipboard.writeText(u).then(function(){b.textContent='কপি হয়েছে ✓';},function(){prompt('লিংক',u);});};});
+  document.querySelectorAll('[data-delnews]').forEach(function(b){b.onclick=function(){if(confirm('ডিলিট করবেন?'))col().doc(b.dataset.delnews).delete().then(loadNews).catch(function(e){alert('ডিলিট হয়নি: '+e.message);});};});
+  document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){col().doc(b.dataset.edit).get().then(function(doc){var d=doc.data();reset();editId=doc.id;
+   $('nTitle').value=d.title||'';$('nCat').value=d.category||'সিলেট';$('nUpa').value=d.upazila||'';$('nBody').value=d.body||'';
+   var im=d.image||'';if(im.indexOf('data:')===0)picked=im;else $('nImg').value=im;preview(direct(im));
+   $('nSave').textContent='সংশোধন সংরক্ষণ করুন';$('newsCard').scrollIntoView();});};});
+ }).catch(function(e){$('newsList').textContent='লোড হয়নি: '+e.message;});}
+$('nSave').onclick=function(){
+ if(busy)return alert('ছবি তৈরি হচ্ছে, একটু অপেক্ষা করুন');
+ var data={title:$('nTitle').value.trim(),category:$('nCat').value,upazila:$('nUpa').value,image:picked||direct($('nImg').value.trim()),body:$('nBody').value.trim()};
  if(!data.title)return alert('শিরোনাম লিখুন');
- var col=firebase.firestore().collection('news');
- (editId?col.doc(editId).set(data,{merge:true}):col.add(data)).then(function(){editId=null;
-  document.getElementById('nTitle').value='';document.getElementById('nBody').value='';loadNews();alert('প্রকাশ হয়েছে');});
+ if(!editId)data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+ var btn=$('nSave');btn.disabled=true;
+ (editId?col().doc(editId).set(data,{merge:true}):col().add(data))
+  .then(function(){reset();loadNews();alert('প্রকাশ হয়েছে');})
+  .catch(function(e){alert('প্রকাশ হয়নি: '+e.message);})
+  .then(function(){btn.disabled=false;});
 };
-setInterval(function(){var c=document.getElementById('newsCard');
- if(window.firebase&&firebase.apps.length&&firebase.auth&&firebase.auth().currentUser){c.style.display='';if(!c.dataset.loaded){c.dataset.loaded=1;loadNews();}}},1000);
+auth.onAuthStateChanged(function(u){var ok=u&&u.email&&u.email.toLowerCase()===ADMIN_EMAIL;$('newsCard').style.display=ok?'':'none';if(ok)loadNews();});
 })();
 </script>
 </body>
