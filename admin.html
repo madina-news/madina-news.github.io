@@ -41,7 +41,7 @@ a{color:#0b2a5b;font-weight:700}
     <input id="pass" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password">
     <div class="row" style="justify-content:flex-start">
       <button id="loginBtn">লগইন করুন</button>
-      <button id="createBtn" class="gold">প্রথমবার অ্যাডমিন অ্যাকাউন্ট তৈরি</button>
+      <button id="createBtn" class="gold">প্রথমবার অ্যাডমিন অ্যাকাউন্ট তৈরি</button><button id="resetBtn">পাসওয়ার্ড ভুলে গেছি</button>
     </div>
     <div class="msg" id="loginMsg"></div>
   </section>
@@ -124,6 +124,7 @@ $('createBtn').onclick=function(){
     .then(function(){setMsg('loginMsg','অ্যাকাউন্ট তৈরি হয়েছে।',true)})
     .catch(function(e){setMsg('loginMsg','হয়নি: '+e.message,false)});
 };
+$('resetBtn').onclick=function(){auth.sendPasswordResetEmail($('email').value.trim()).then(function(){setMsg('loginMsg','ইমেইলে পাসওয়ার্ড বদলের লিংক গেছে।',true)}).catch(function(e){setMsg('loginMsg','হয়নি: '+e.message,false)})};
 $('logoutBtn').onclick=function(){auth.signOut()};
 $('refreshBtn').onclick=loadList;
 auth.onAuthStateChanged(function(user){
