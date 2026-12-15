@@ -10,26 +10,23 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',sans-serif;background:#f4f6fb;color:#10233f}
 header{background:#0b2a5b;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header h1{margin:0;font-size:22px}header .sub{opacity:.85;font-size:14px}
+header h1{margin:0;font-size:22px}
 main{max-width:900px;margin:0 auto;padding:20px}
 .card{background:#fff;border:1px solid #dde4f0;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(11,42,91,.06)}
 label{display:block;font-weight:600;margin:12px 0 6px}
-input,select{width:100%;padding:12px;border:1px solid #c9d4e8;border-radius:10px;font:inherit;font-size:16px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #c9d4e8;border-radius:10px;font:inherit;font-size:16px}
 button{background:#0b2a5b;color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}
 button.gold{background:#f5b301;color:#10233f}button.ghost{background:#eef2fa;color:#0b2a5b}
-button.danger{background:#c62828}button.small{padding:7px 12px;margin:0;font-size:14px}
+button.small{padding:7px 12px;margin:0;font-size:14px}
 .msg{margin-top:12px;font-weight:600}.err{color:#c62828}.ok{color:#1b7a3d}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.badge{display:inline-block;background:#eef2fa;color:#0b2a5b;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
-.sub-item{border-top:1px solid #e6ebf5;padding:14px 0}.sub-item:first-child{border-top:0}
-.sub-item p{margin:4px 0;white-space:pre-wrap;word-break:break-word}
 .meta{color:#5a6b87;font-size:14px}
 a{color:#0b2a5b;font-weight:700}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>MADINA NEWS — অ্যাডমিন প্যানেল</h1><div class="sub">আস্থার এক নাম, বহু প্রতিষ্ঠান</div></div>
+  <h1>MADINA NEWS — অ্যাডমিন প্যানেল</h1>
   <a href="./" style="color:#f5b301">ওয়েবসাইট দেখুন →</a>
 </header>
 <main>
@@ -46,58 +43,19 @@ a{color:#0b2a5b;font-weight:700}
     <div class="msg" id="loginMsg"></div>
   </section>
 
-  <section class="card" id="panelCard" style="display:none">
+  <section class="card" id="newsCard" style="display:none">
     <div class="row">
-      <h2 style="margin:0">আবেদনসমূহ <span class="badge" id="countBadge">০</span></h2>
-      <div>
-        <button class="ghost small" id="refreshBtn">আবার লোড করুন</button>
-        <button class="ghost small" id="logoutBtn">লগআউট</button>
-      </div>
+      <h2 style="margin:0">খবর এডিট — নতুন যুক্ত, সংশোধন, ডিলিট</h2>
+      <button class="ghost small" id="logoutBtn">লগআউট</button>
     </div>
     <p class="meta" id="who"></p>
-    <div id="list"><p class="meta">লোড হচ্ছে…</p></div>
-    <div class="msg" id="panelMsg"></div>
-  </section>
-  <section class="card" id="editCard" style="display:none">
-    <h2 style="margin-top:0">ওয়েবসাইট বদলান</h2>
-    <p class="meta">যোগাযোগ, পরিচালনা বোর্ড আর প্রতিটি কোম্পানির নাম, বিবরণ ও লিংক বদলে সংরক্ষণ করুন।</p>
-    <h3>ওয়েবসাইটের সব লেখা</h3>
-<label>উপরের ছোট লেখা</label><input data-text="heroKicker" value="Dubai · Bangladesh">
-<label>প্রধান শিরোনাম (১ম লাইন)</label><input data-text="heroTitle1" value="আস্থার এক নাম,">
-<label>প্রধান শিরোনাম (২য় লাইন)</label><input data-text="heroTitle2" value="বহু প্রতিষ্ঠান">
-<label>প্রধান বিবরণ</label><input data-text="heroLead" value="প্রযুক্তি, বাজার তথ্য, কৃষি উৎপাদন আর অনলাইন বাণিজ্য। মাদিনা গ্রুপ বাংলাদেশের মানুষের প্রতিদিনের প্রয়োজনে কাজ করা একটি বহুমুখী ব্যবসায়িক প্রতিষ্ঠান।">
-<label>প্রতিষ্ঠান শিরোনাম</label><input data-text="companiesTitle" value="আমাদের সহযোগী প্রতিষ্ঠানসমূহ">
-<label>প্রতিষ্ঠান বিবরণ</label><input data-text="companiesText" value="প্রতিটি প্রতিষ্ঠান নিজ নিজ ক্ষেত্রে বিশেষজ্ঞ। একই মূল্যবোধ আর একই মানদণ্ডে পরিচালিত।">
-<label>আমরা কারা শিরোনাম</label><input data-text="aboutTitle" value="আমরা কারা">
-<label>আমরা কারা বিবরণ</label><input data-text="aboutText" value="মাদিনা গ্রুপ দুবাই ও বাংলাদেশ জুড়ে কাজ করা একটি ক্রমবর্ধমান ব্যবসায়িক গ্রুপ। আমরা এমন সেবা গড়ি যা কৃষক, ব্যবসায়ী আর সাধারণ ক্রেতা সবার কাজে লাগে।">
-<label>লক্ষ্য শিরোনাম</label><input data-text="missionTitle" value="আমাদের লক্ষ্য">
-<label>লক্ষ্য বিবরণ</label><input data-text="missionText" value="ন্যায্য দাম, মানসম্মত পণ্য আর সহজ প্রযুক্তি সাধারণ মানুষের হাতের নাগালে পৌঁছে দেওয়া।">
-<label>স্বপ্ন শিরোনাম</label><input data-text="visionTitle" value="আমাদের স্বপ্ন">
-<label>স্বপ্ন বিবরণ</label><input data-text="visionText" value="বাংলাদেশের প্রতিটি উপজেলায় পৌঁছানো একটি বিশ্বস্ত ও আধুনিক ব্যবসায়িক গ্রুপ হয়ে ওঠা।">
-<label>মূল্যবোধ শিরোনাম</label><input data-text="valuesTitle" value="আমাদের মূল্যবোধ">
-<label>মূল্যবোধ বিবরণ</label><input data-text="valuesText" value="সততা, স্বচ্ছ লেনদেন, সময়মতো সেবা আর গ্রাহকের প্রতি দায়বদ্ধতা।">
-<label>শক্তি শিরোনাম</label><input data-text="togetherTitle" value="একসাথে আমাদের শক্তি">
-<label>শক্তি বিবরণ</label><input data-text="togetherText" value="আমাদের প্রতিষ্ঠানগুলো আলাদা হলেও একে অপরের পরিপূরক। এক প্রতিষ্ঠানের শক্তি অন্যটিকে এগিয়ে নেয়।">
-<label>বোর্ড শিরোনাম</label><input data-text="boardTitle" value="পরিচালনা বোর্ড">
-<label>বোর্ড বিবরণ</label><input data-text="boardText" value="মাদিনা গ্রুপের পরিচালনা বোর্ডের সদস্যবৃন্দ।">
-<label>অংশীদার শিরোনাম</label><input data-text="partnerTitle" value="আমাদের সাথে ব্যবসায়িক অংশীদার হোন">
-<label>অংশীদার বিবরণ</label><input data-text="partnerText" value="বিনিয়োগ, সরবরাহ, পরিবেশক বা নতুন প্রকল্প নিয়ে আলোচনা করতে আমাদের সাথে যোগাযোগ করুন।">
-<label>যোগাযোগ শিরোনাম</label><input data-text="contactTitle" value="যোগাযোগ করুন">
-<label>যোগাযোগ বিবরণ</label><input data-text="contactText" value="যেকোনো প্রতিষ্ঠান, অংশীদারিত্ব বা চাকরি সম্পর্কে জানতে আমাদের লিখুন। আমরা দ্রুত উত্তর দিই।">
-<label>নিচের লেখা</label><input data-text="footerText" value="প্রযুক্তি, বাজার, কৃষি ও অনলাইন বাণিজ্যে এক বিশ্বস্ত নাম।">
-<h3>যোগাযোগ</h3>
-    <label>ফোন / WhatsApp</label><input data-text="phone" value="+91 7502713138">
-    <label>ইমেইল</label><input data-text="email" value="khuchrabazaronline@gmail.com">
-    <label>কার্যালয়</label><input data-text="office" value="সাজাপুর, জকিগঞ্জ, সিলেট">
-    <h3>পরিচালনা বোর্ড</h3>
-    <label>চেয়ারম্যান</label><input data-text="board0" value="আরিশা জান্নাত">
-    <label>ভাইস চেয়ারম্যান</label><input data-text="board1" value="মাদিহা জান্নাত">
-    <label>ব্যবস্থাপনা পরিচালক</label><input data-text="board2" value="আদিবা জান্নাত">
-    <label>পরিচালক</label><input data-text="board3" value="দিনা জান্নাত">
-    <h3>কোম্পানিসমূহ</h3>
-    <div id="companyFields"></div>
-    <button id="saveContentBtn" class="gold">সব সংরক্ষণ করুন</button>
-    <div class="msg" id="editMsg"></div>
+    <input id="nTitle" placeholder="শিরোনাম" style="margin:6px 0">
+    <select id="nCat" style="margin:6px 0"><option>সিলেট</option><option>সারাদেশ</option><option>রাজনীতি</option><option>অর্থনীতি</option><option>খেলাধুলা</option><option>বিনোদন</option><option>প্রবাস</option><option>ধর্ম</option><option>মতামত</option></select>
+    <select id="nUpa" style="margin:6px 0"><option value="">উপজেলা (ঐচ্ছিক)</option><option>সিলেট সদর</option><option>বালাগঞ্জ</option><option>বিয়ানীবাজার</option><option>বিশ্বনাথ</option><option>কোম্পানীগঞ্জ</option><option>দক্ষিণ সুরমা</option><option>ফেঞ্চুগঞ্জ</option><option>গোলাপগঞ্জ</option><option>গোয়াইনঘাট</option><option>জৈন্তাপুর</option><option>কানাইঘাট</option><option>ওসমানীনগর</option><option>জকিগঞ্জ</option></select>
+    <input id="nImg" placeholder="ছবির লিংক (ঐচ্ছিক)" style="margin:6px 0"><input type="file" id="nFile" accept="image/*,video/*" style="margin:6px 0"><div id="upMsg"></div>
+    <textarea id="nBody" placeholder="খবরের বিস্তারিত" rows="6" style="margin:6px 0"></textarea>
+    <button id="nSave" style="background:#075e35;color:#fff;padding:12px 22px;border:0;border-radius:12px;font-weight:800">প্রকাশ করুন</button>
+    <div id="newsList"></div>
   </section>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -109,8 +67,6 @@ var firebaseConfig = {apiKey:"AIzaSyDDs78QoZFmgSiYaSPqaccAiVboBBmcn8Y",authDomai
 firebase.initializeApp(firebaseConfig);
 var auth = firebase.auth(), db = firebase.firestore();
 function $(id){return document.getElementById(id)}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
 function setMsg(id,text,ok){var e=$(id);e.textContent=text;e.className='msg '+(ok?'ok':'err')}
 $('loginBtn').onclick=function(){
   auth.signInWithEmailAndPassword($('email').value.trim(),$('pass').value)
@@ -118,7 +74,6 @@ $('loginBtn').onclick=function(){
 };
 $('createBtn').onclick=function(){
   var email=$('email').value.trim();
-  
   if($('pass').value.length<6){setMsg('loginMsg','পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।',false);return}
   auth.createUserWithEmailAndPassword(email,$('pass').value)
     .then(function(){setMsg('loginMsg','অ্যাকাউন্ট তৈরি হয়েছে।',true)})
@@ -126,103 +81,15 @@ $('createBtn').onclick=function(){
 };
 $('resetBtn').onclick=function(){auth.sendPasswordResetEmail($('email').value.trim()).then(function(){setMsg('loginMsg','ইমেইলে পাসওয়ার্ড বদলের লিংক গেছে।',true)}).catch(function(e){setMsg('loginMsg','হয়নি: '+e.message,false)})};
 $('logoutBtn').onclick=function(){auth.signOut()};
-$('refreshBtn').onclick=loadList;
 auth.onAuthStateChanged(function(user){
   var admin=!!(user&&user.email);
   $('loginCard').style.display=admin?'none':'block';
-  $('panelCard').style.display=admin?'block':'none';
-  if(admin){$('who').textContent='লগইন: '+user.email;loadList()}
+  $('newsCard').style.display=admin?'block':'none';
+  if(admin){$('who').textContent='লগইন: '+user.email}
   else if(user){setMsg('loginMsg','এই ইমেইল অ্যাডমিন নয়।',false);auth.signOut()}
 });
-function loadList(){
-  $('list').innerHTML='<p class="meta">লোড হচ্ছে…</p>';
-  db.collection('submissions').orderBy('createdAt','desc').limit(200).get()
-  .then(function(snap){
-    $('countBadge').textContent=bn(snap.size);
-    if(snap.empty){$('list').innerHTML='<p class="meta">এখনো কোনো আবেদন আসেনি।</p>';return}
-    var html='';
-    snap.forEach(function(doc){
-      var d=doc.data();
-      var when=d.createdAt&&d.createdAt.toDate?d.createdAt.toDate().toLocaleString('bn-BD'):'';
-      html+='<div class="sub-item"><div class="row"><strong>'+esc(d.name||'নাম নেই')+'</strong><span class="badge">'+esc(d.type||'যোগাযোগ')+'</span></div>'
-        +(d.phone?'<p>মোবাইল: <a href="tel:'+esc(d.phone)+'">'+esc(d.phone)+'</a> · <a target="_blank" href="https://wa.me/'+esc(String(d.phone).replace(/\D/g,''))+'">WhatsApp</a></p>':'')
-        +(d.package?'<p>প্যাকেজ: '+esc(d.package)+'</p>':'')
-        +(d.message?'<p>'+esc(d.message)+'</p>':'')
-        +'<p class="meta">'+esc(when)+'</p>'
-        +'<button class="danger small" data-del="'+doc.id+'">মুছে ফেলুন</button></div>';
-    });
-    $('list').innerHTML=html;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(btn){
-      btn.onclick=function(){
-        if(!confirm('এই আবেদনটি মুছে ফেলবেন?'))return;
-        db.collection('submissions').doc(btn.getAttribute('data-del')).delete()
-          .then(loadList).catch(function(e){setMsg('panelMsg','মোছা হয়নি: '+e.message,false)});
-      };
-    });
-  })
-  .catch(function(e){$('list').innerHTML='<p class="meta">লোড হয়নি: '+esc(e.message)+'</p>'});
-}
+document.getElementById("nFile").onchange=async function(){var f=this.files[0];if(!f)return;var m=document.getElementById("upMsg");m.textContent="আপলোড হচ্ছে...";var fd=new FormData();fd.append("file",f);fd.append("upload_preset","madina_news");try{var r=await fetch("https://api.cloudinary.com/v1_1/li6p1lag/auto/upload",{method:"POST",body:fd});var d=await r.json();if(d.secure_url){document.getElementById("nImg").value=d.secure_url;m.textContent="আপলোড হয়েছে";}else m.textContent="আপলোড হয়নি";}catch(e){m.textContent="আপলোড হয়নি";}};
 </script>
-<script>
-var MG_COMPANIES=[
- {id:'it',tagline:'TECHNOLOGY',text:'ব্যবসা ও প্রতিষ্ঠানের জন্য আধুনিক ওয়েবসাইট, অনলাইন সেবা আর পূর্ণাঙ্গ ডিজিটাল সমাধান।',svc:'ওয়েবসাইট তৈরি, ই-কমার্স সমাধান, অনলাইন সেবা, ডিজিটাল মার্কেটিং',en:'MADINA IT',bn:'মাদিনা আইটি',short:'ওয়েবসাইট ও ডিজিটাল সেবা',url:'https://madina-it.github.io/'},
- {id:'market',tagline:'MARKET INTELLIGENCE',text:'বাংলাদেশের প্রতিটি বিভাগ, জেলা ও উপজেলার বাজারের তালিকা এবং নিয়মিত হালনাগাদ বাজার দর।',svc:'নির্মাণ সামগ্রী, নিত্যপ্রয়োজনীয় পণ্য, কৃষি ও খাদ্যপণ্য, সেবার মজুরি',en:'MADINA MARKET',bn:'মাদিনা মার্কেট',short:'বাজার তালিকা ও বাজার দর',url:'https://madina-market.github.io/'},
- {id:'agro',tagline:'AGRICULTURE',text:'নিরাপদ কৃষিপণ্য উৎপাদন, আধুনিক পদ্ধতিতে মাছ চাষ আর গরুর খামার।',svc:'কৃষিপণ্য উৎপাদন, মাছ চাষ, গরুর খামার, পাইকারি সরবরাহ',en:'MADINA AGRO',bn:'মাদিনা অ্যাগ্রো',short:'কৃষি, মৎস্য ও খামার',url:''},
- {id:'shop',tagline:'E-COMMERCE',text:'দুবাই থেকে সরাসরি সংগ্রহ করা মানসম্মত পণ্য বাংলাদেশে ক্রেতার ঘরে পৌঁছে দেওয়া অনলাইন শপ।',svc:'ফ্যাশন ও পোশাক, স্কিন কেয়ার, মা ও শিশু, bKash পেমেন্ট',en:'KHUCHRA BAZAR',bn:'খুচরা বাজার অনলাইন',short:'অনলাইন শপিং',url:'https://khuchrabazaronline.github.io/'},
- {id:'tomtom',tagline:'TRANSPORT',text:'মাদিনা টমটম একটি মোবাইল অ্যাপ। যাত্রী স্ট্যান্ড থেকে স্ট্যান্ড বেছে আগেই ভাড়া যাচাই করতে পারবেন, চালক খুঁজে সরাসরি যোগাযোগ ও রিজার্ভ বুকিং করতে পারবেন। চালকরা অ্যাপে নিবন্ধন করে যাত্রী পাবেন। প্রথমে চালু হচ্ছে জকিগঞ্জ উপজেলায়, পরে পুরো সিলেট জেলায়।',svc:'স্ট্যান্ড থেকে স্ট্যান্ডে ভাড়া যাচাই, যাত্রী ও চালক নিবন্ধন, রিজার্ভ বুকিং, মানচিত্রে রুট ও সময়',en:'MADINA NEWS',bn:'মাদিনা টমটম',short:'টমটম অ্যাপ — ভাড়া যাচাই ও চালক খোঁজা',url:''}
-];
-function buildEditor(cur){
-  cur=cur||{};var texts=cur.texts||{},cos=cur.companies||{};
-  document.querySelectorAll('[data-text]').forEach(function(el){
-    var k=el.getAttribute('data-text');if(texts[k])el.value=texts[k];
-  });
-  var h='';
-  MG_COMPANIES.forEach(function(c){
-    var o=Object.assign({},c,cos[c.id]||{});
-    h+='<div style="border-top:1px solid #e6ebf5;padding:12px 0"><strong>'+c.en+'</strong>'
-      +'<label>ইংরেজি নাম</label><input data-co="'+c.id+'" data-field="en" value="'+String(o.en).replace(/"/g,'&quot;')+'">'
-      +'<label>বাংলা নাম</label><input data-co="'+c.id+'" data-field="bn" value="'+String(o.bn).replace(/"/g,'&quot;')+'">'
-      +'<label>সংক্ষিপ্ত বিবরণ</label><input data-co="'+c.id+'" data-field="short" value="'+String(o.short).replace(/"/g,'&quot;')+'">'
-      +'<label>ট্যাগলাইন</label><input data-co="'+c.id+'" data-field="tagline" value="'+String(o.tagline||'').replace(/"/g,'&quot;')+'">'
-      +'<label>বিস্তারিত বিবরণ</label><input data-co="'+c.id+'" data-field="text" value="'+String(o.text||'').replace(/"/g,'&quot;')+'">'
-      +'<label>সেবাসমূহ (কমা দিয়ে আলাদা করুন)</label><input data-co="'+c.id+'" data-field="svc" value="'+String(o.svc||'').replace(/"/g,'&quot;')+'">'
-      +'<label>ওয়েবসাইট লিংক</label><input data-co="'+c.id+'" data-field="url" value="'+String(o.url).replace(/"/g,'&quot;')+'" placeholder="https://...">'
-      +'</div>';
-  });
-  document.getElementById('companyFields').innerHTML=h;
-}
-function loadEditor(){
-  db.collection('content').doc('main').get().then(function(doc){
-    var cur={};if(doc.exists&&doc.data().json){try{cur=JSON.parse(doc.data().json)}catch(e){}}
-    buildEditor(cur);
-  }).catch(function(){buildEditor({})});
-}
-document.getElementById('saveContentBtn').onclick=function(){
-  var texts={},companies={};
-  document.querySelectorAll('[data-text]').forEach(function(el){texts[el.getAttribute('data-text')]=el.value.trim()});
-  document.querySelectorAll('[data-co]').forEach(function(el){
-    var id=el.getAttribute('data-co');companies[id]=companies[id]||{};
-    companies[id][el.getAttribute('data-field')]=el.value.trim();
-  });
-  db.collection('content').doc('main').set({json:JSON.stringify({texts:texts,companies:companies}),updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
-    .then(function(){setMsg('editMsg','সংরক্ষণ হয়েছে। ওয়েবসাইট রিফ্রেশ করলেই নতুন তথ্য দেখাবে।',true)})
-    .catch(function(e){setMsg('editMsg','সংরক্ষণ হয়নি: '+e.message,false)});
-};
-auth.onAuthStateChanged(function(user){
-  var admin=!!(user&&user.email);
-  document.getElementById('editCard').style.display=admin?'block':'none';
-  if(admin)loadEditor();
-});
-</script>
-<div class="card" id="newsCard" style="display:none">
-<h2>খবর এডিট — নতুন যুক্ত, সংশোধন, ডিলিট</h2>
-<input id="nTitle" placeholder="শিরোনাম" style="width:100%;padding:12px;margin:6px 0">
-<select id="nCat" style="width:100%;padding:12px;margin:6px 0"><option>সিলেট</option><option>সারাদেশ</option><option>রাজনীতি</option><option>অর্থনীতি</option><option>খেলাধুলা</option><option>বিনোদন</option><option>প্রবাস</option><option>ধর্ম</option><option>মতামত</option></select>
-<select id="nUpa" style="width:100%;padding:12px;margin:6px 0"><option value="">উপজেলা (ঐচ্ছিক)</option><option>সিলেট সদর</option><option>বালাগঞ্জ</option><option>বিয়ানীবাজার</option><option>বিশ্বনাথ</option><option>কোম্পানীগঞ্জ</option><option>দক্ষিণ সুরমা</option><option>ফেঞ্চুগঞ্জ</option><option>গোলাপগঞ্জ</option><option>গোয়াইনঘাট</option><option>জৈন্তাপুর</option><option>কানাইঘাট</option><option>ওসমানীনগর</option><option>জকিগঞ্জ</option></select>
-<input id="nImg" placeholder="ছবির লিংক (ঐচ্ছিক)" style="width:100%;padding:12px;margin:6px 0"><input type="file" id="nFile" accept="image/*,video/*" style="width:100%;padding:12px;margin:6px 0"><div id="upMsg"></div><script>document.getElementById("nFile").onchange=async function(){var f=this.files[0];if(!f)return;var m=document.getElementById("upMsg");m.textContent="আপলোড হচ্ছে...";var fd=new FormData();fd.append("file",f);fd.append("upload_preset","madina_news");try{var r=await fetch("https://api.cloudinary.com/v1_1/li6p1lag/auto/upload",{method:"POST",body:fd});var d=await r.json();if(d.secure_url){document.getElementById("nImg").value=d.secure_url;m.textContent="আপলোড হয়েছে";}else m.textContent="আপলোড হয়নি";}catch(e){m.textContent="আপলোড হয়নি";}};</script>
-<textarea id="nBody" placeholder="খবরের বিস্তারিত" rows="6" style="width:100%;padding:12px;margin:6px 0"></textarea>
-<button id="nSave" style="background:#075e35;color:#fff;padding:12px 22px;border:0;border-radius:12px;font-weight:800">প্রকাশ করুন</button>
-<div id="newsList"></div></div>
 <script>
 (function(){var editId=null;
 function loadNews(){if(!window.firebase||!firebase.apps.length)return;
