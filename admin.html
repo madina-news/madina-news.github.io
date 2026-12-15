@@ -105,7 +105,7 @@ a{color:#0b2a5b;font-weight:700}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 var firebaseConfig = {apiKey:"AIzaSyDDs78QoZFmgSiYaSPqaccAiVboBBmcn8Y",authDomain:"madina-news-8f783.firebaseapp.com",projectId:"madina-news-8f783",storageBucket:"madina-news-8f783.firebasestorage.app",messagingSenderId:"1068884759924",appId:"1:1068884759924:web:e2d9fbd32bbfdc5eb94821"};
-var ADMIN_EMAIL = 'kamrulislam2612025@gmail.com';
+
 firebase.initializeApp(firebaseConfig);
 var auth = firebase.auth(), db = firebase.firestore();
 function $(id){return document.getElementById(id)}
@@ -118,7 +118,7 @@ $('loginBtn').onclick=function(){
 };
 $('createBtn').onclick=function(){
   var email=$('email').value.trim();
-  if(email.toLowerCase()!==ADMIN_EMAIL){setMsg('loginMsg','শুধু অ্যাডমিন ইমেইল দিয়ে অ্যাকাউন্ট তৈরি করা যাবে।',false);return}
+  
   if($('pass').value.length<6){setMsg('loginMsg','পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।',false);return}
   auth.createUserWithEmailAndPassword(email,$('pass').value)
     .then(function(){setMsg('loginMsg','অ্যাকাউন্ট তৈরি হয়েছে।',true)})
@@ -128,7 +128,7 @@ $('resetBtn').onclick=function(){auth.sendPasswordResetEmail($('email').value.tr
 $('logoutBtn').onclick=function(){auth.signOut()};
 $('refreshBtn').onclick=loadList;
 auth.onAuthStateChanged(function(user){
-  var admin=user&&user.email&&user.email.toLowerCase()===ADMIN_EMAIL;
+  var admin=!!(user&&user.email);
   $('loginCard').style.display=admin?'none':'block';
   $('panelCard').style.display=admin?'block':'none';
   if(admin){$('who').textContent='লগইন: '+user.email;loadList()}
@@ -209,7 +209,7 @@ document.getElementById('saveContentBtn').onclick=function(){
     .catch(function(e){setMsg('editMsg','সংরক্ষণ হয়নি: '+e.message,false)});
 };
 auth.onAuthStateChanged(function(user){
-  var admin=user&&user.email&&user.email.toLowerCase()===ADMIN_EMAIL;
+  var admin=!!(user&&user.email);
   document.getElementById('editCard').style.display=admin?'block':'none';
   if(admin)loadEditor();
 });
