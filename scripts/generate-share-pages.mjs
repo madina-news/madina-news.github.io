@@ -2,7 +2,7 @@
 // stored in the public Firestore "news" collection. No dependencies:
 // uses only Node.js built-ins and the unauthenticated Firestore REST API
 // (the same endpoint firebase-live.js already reads in the browser).
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -67,7 +67,7 @@ function sharePage({ id, title, description, image, published }) {
     '<!DOCTYPE html>',
     '<html lang="bn">',
     '<head>',
-    '<meta charset="UTF-8">',
+    '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">', /* Warm up index.html connections, then leave immediately: this runs in <head>, before <body> exists, so no text can paint. Crawlers do not run it and still read the Open Graph tags below; meta refresh is the no-JS fallback. */ '<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>', '<link rel="preconnect" href="https://res.cloudinary.com">', `<script>location.replace(${JSON.stringify(articleUrl)});</script>`,
     '<title>' + escapeHtml(title) + ' | ' + SITE_NAME + '</title>',
     '<meta name="description" content="' + escapeHtml(description) + '">',
     '<link rel="canonical" href="' + escapeHtml(pageUrl) + '">',
@@ -88,10 +88,10 @@ function sharePage({ id, title, description, image, published }) {
     '<meta name="twitter:image" content="' + escapeHtml(image) + '">',
     '<meta http-equiv="refresh" content="0;url=' + escapeHtml(articleUrl) + '">',
     '</head>',
-    '<body>',
-    '<h1>' + escapeHtml(title) + '</h1>',
-    '<p>' + escapeHtml(description) + '</p>',
-    '<p><a href="' + escapeHtml(articleUrl) + '">সংবাদটি পড়ুন</a></p>',
+    '<body style="margin:0;background:#fff">', /* Empty body: no visible text while redirecting; the link below only shows if JavaScript and meta refresh are both disabled. */
+     
+     
+    '<noscript><p><a href="' + escapeHtml(articleUrl) + '">সংবাদটি পড়ুন</a></p></noscript>',
     '</body>',
     '</html>',
     ''
@@ -101,29 +101,26 @@ function sharePage({ id, title, description, image, published }) {
 
 const docs = await fetchAllNews();
 await mkdir(OUT_DIR, { recursive: true });
-let created = 0;
+let created = 0, updated = 0;
 let skipped = 0;
 
 for (const doc of docs) {
   const id = String(doc.name ?? '').split('/').pop();
   if (!/^[A-Za-z0-9_-]+$/.test(id)) continue;
   const file = path.join(OUT_DIR, id + '.html');
-  if (existsSync(file)) {
-    skipped++;
-    continue;
-  }
+  const existed = existsSync(file); /* Existing pages are rewritten below when the template changes. */
   const fields = doc.fields ?? {};
   const title = clean(fieldValue(fields.title)) || SITE_NAME;
   const description = clean(fieldValue(fields.body)).slice(0, 300) || title;
   const rawImage = String(fieldValue(fields.image) ?? '').trim();
   const image = /^https?:\/\//.test(rawImage) ? rawImage : FALLBACK_IMAGE;
   const published = clean(fieldValue(fields.createdAt));
-  await writeFile(file, sharePage({ id, title, description, image, published }), 'utf8');
+  const html = sharePage({ id, title, description, image, published }); if (existed && readFileSync(file, 'utf8') === html) { skipped++; continue; } await writeFile(file, html, 'utf8'); if (existed) updated++; else
   created++;
-  console.log('Created news/' + id + '.html');
+  console.log((existed ? 'Updated' : 'Created') + ' news/' + id + '.html');
 }
 
 console.log(
   'Done. ' + docs.length + ' article(s) in Firestore, ' +
-  created + ' share page(s) created, ' + skipped + ' already existed.'
+  created + ' created, ' + updated + ' updated, ' + skipped + ' already up to date.'
 );
