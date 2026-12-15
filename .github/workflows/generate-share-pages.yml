@@ -5,7 +5,7 @@ name: Generate share pages
 # news/<id>.html for any article that does not have one yet, and commit.
 "on":
   schedule:
-    - cron: '17 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
