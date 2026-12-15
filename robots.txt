@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Sitemap: https://madina-news.github.io/sitemap.xml
+Sitemap: https://madinanewsbd.com/sitemap.xml
