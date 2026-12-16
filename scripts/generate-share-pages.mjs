@@ -67,7 +67,7 @@ function sharePage({ id, title, description, image, published }) {
     '<!DOCTYPE html>',
     '<html lang="bn">',
     '<head>',
-    '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">', /* No automatic redirect: crawlers read the Open Graph tags below, and visitors follow the link in the body. */
+    '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">', /* No meta refresh: crawlers read the Open Graph tags below; the body script redirects visitors after 100ms. */
     '<title>' + escapeHtml(title) + ' | ' + SITE_NAME + '</title>',
     '<meta name="description" content="' + escapeHtml(description) + '">',
     '<link rel="canonical" href="' + escapeHtml(pageUrl) + '">',
@@ -89,6 +89,7 @@ function sharePage({ id, title, description, image, published }) {
     /* No meta refresh redirect. */
     '</head>',
     '<body>',
+    '<script>setTimeout(function(){location.replace(' + JSON.stringify(articleUrl) + ');},100);</script>',
      
      
     '<p><a href="' + escapeHtml(articleUrl) + '">সংবাদটি পড়ুন</a></p>',
