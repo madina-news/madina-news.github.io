@@ -9,7 +9,7 @@
     docs.forEach(function(doc){var f=doc.fields||{};
       var g=function(k){return f[k]&&f[k].stringValue?f[k].stringValue:'';};
       var when=fmt(doc.createTime);
-      var el=document.createElement('article');el.className='card';el.dataset.cat=g('category');
+      var el=document.createElement('article');el.className='card';el.dataset.cat=g('category');el.dataset.upazila=g('upazila');el.dataset.search=g('title')+' '+g('body')+' '+g('category')+' '+g('upazila');
       el.innerHTML=((g('image').indexOf('res.cloudinary.com')>-1?g('image').replace('/upload/','/upload/w_400,q_auto,f_auto/'):g('image'))?'<img src="'+(g('image').indexOf('res.cloudinary.com')>-1?g('image').replace('/upload/','/upload/w_400,q_auto,f_auto/'):g('image'))+'" style="width:160px;height:110px;object-fit:cover;border-radius:10px;display:block;margin:8px 0">':'')+'<span class="tag"></span><h3></h3><p></p><small></small>';
       el.querySelector('.tag').textContent=g('category')+(g('upazila')?' • '+g('upazila'):'');
       el.querySelector('h3').textContent=g('title');
@@ -20,5 +20,6 @@
       h.onclick=function(){location.hash='news/'+doc.name.split('/').pop();openNews(doc);}; 
       grid.appendChild(el);
        });
+    if(window.__mnFilter&&window.filterCat)window.filterCat(window.__mnFilter);
    }).catch(function(){});
 })();
