@@ -20,5 +20,6 @@
       h.onclick=function(){location.hash='news/'+doc.name.split('/').pop();openNews(doc);}; 
       grid.appendChild(el);
        });
+    if(window.filterCat)filterCat('সব');
    }).catch(function(){});
 })();
