@@ -7,7 +7,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const SITE = 'https://madinanewsbd.com';
-const SITE_NAME = 'মদিনা নিউজ';
+const SITE_NAME = 'মাদিনা নিউজ';
 const FALLBACK_IMAGE = SITE + '/logo.jpg';
 const API =
   'https://firestore.googleapis.com/v1/projects/madina-news-8f783/' +
@@ -67,7 +67,7 @@ function sharePage({ id, title, description, image, published }) {
     '<!DOCTYPE html>',
     '<html lang="bn">',
     '<head>',
-    '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">', /* Warm up index.html connections, then leave immediately: this runs in <head>, before <body> exists, so no text can paint. Crawlers do not run it and still read the Open Graph tags below; meta refresh is the no-JS fallback. */ '<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>', '<link rel="preconnect" href="https://res.cloudinary.com">', `<script>location.replace(${JSON.stringify(articleUrl)});</script>`,
+    '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">', /* No automatic redirect: crawlers read the Open Graph tags below, and visitors follow the link in the body. */
     '<title>' + escapeHtml(title) + ' | ' + SITE_NAME + '</title>',
     '<meta name="description" content="' + escapeHtml(description) + '">',
     '<link rel="canonical" href="' + escapeHtml(pageUrl) + '">',
@@ -86,12 +86,12 @@ function sharePage({ id, title, description, image, published }) {
     '<meta name="twitter:title" content="' + escapeHtml(title) + '">',
     '<meta name="twitter:description" content="' + escapeHtml(description) + '">',
     '<meta name="twitter:image" content="' + escapeHtml(image) + '">',
-    '<meta http-equiv="refresh" content="0;url=' + escapeHtml(articleUrl) + '">',
+    /* No meta refresh redirect. */
     '</head>',
-    '<body style="margin:0;background:#fff">', /* Empty body: no visible text while redirecting; the link below only shows if JavaScript and meta refresh are both disabled. */
+    '<body>',
      
      
-    '<noscript><p><a href="' + escapeHtml(articleUrl) + '">সংবাদটি পড়ুন</a></p></noscript>',
+    '<p><a href="' + escapeHtml(articleUrl) + '">সংবাদটি পড়ুন</a></p>',
     '</body>',
     '</html>',
     ''
