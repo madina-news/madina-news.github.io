@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="মাদিনা নিউজ | মাদিনা নিউজ - সিলেটের খবর | MADINA NEWS"><meta name="twitter:description" content="মাদিনা নিউজ — মাদিনা নিউজে সিলেট জেলার ১৩ উপজেলার খবর সবার আগে। সিলেটের স্থানীয় খবর পেতে মাদিনা নিউজ পড়ুন।">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"MADINA NEWS-মাদিনা নিউজ","url":"https://madinanewsbd.com/","areaServed":"Sylhet District, Bangladesh","parentOrganization":{"@type":"Organization","name":"Madina Group"}}</script>
 
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Noto+Sans+Bengali:wght@500;700&display=swap" rel="stylesheet">
+
 <style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Bengali",sans-serif;background:#f7f7f7;color:#141414;overflow-x:hidden}
 .top{background:#b3001b;color:#fff;padding:8px 16px;font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 header{background:#fff;text-align:center;padding:0;border-bottom:4px solid #d90429}
@@ -38,11 +38,11 @@ nav.sub a{color:#0a1f44}nav.sub a:hover{background:#fff}
 footer{background:#0a1f44;color:#fff;text-align:center;padding:26px 16px}
 footer a{color:#ffd54f}
 @media(max-width:640px){header img{width:95%}.grid{grid-template-columns:1fr}nav a{padding:8px 6px;font-size:.92rem}}
-</style><link rel="preconnect" href="https://firestore.googleapis.com"><link rel="preconnect" href="https://res.cloudinary.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@700;800&display=swap" rel="stylesheet"><style>
+</style><link rel="preconnect" href="https://firestore.googleapis.com"><link rel="preconnect" href="https://res.cloudinary.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@700;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@700;800&display=swap" rel="stylesheet"><style>
 html,body{margin:0;background:#fff}
 #mn-banner{position:relative;width:100%;overflow:hidden;background:#fff;font-family:"Noto Sans Bengali","Segoe UI",sans-serif}
 #mn-banner *{box-sizing:border-box}
-#mn-stage{position:absolute;left:0;top:0;width:1920px;height:600px;transform-origin:0 0;overflow:hidden;
+#mn-stage{position:absolute;left:0;top:0;width:1920px;height:573px;transform-origin:0 0;overflow:hidden;
  background:radial-gradient(760px 380px at 12% 8%,rgba(31,98,201,.10),transparent 70%),radial-gradient(760px 380px at 90% 96%,rgba(217,4,41,.08),transparent 70%),linear-gradient(180deg,#ffffff,#f6f9fe)}
 .parts i{position:absolute;border-radius:50%;animation:float linear infinite}
 @keyframes float{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(16px,-30px);opacity:1}}
@@ -62,6 +62,18 @@ html,body{margin:0;background:#fff}
 @keyframes bar{from{transform:translateX(-300px)}to{transform:translateX(1920px)}}
 .still *{animation:none!important}.still .bar::after{display:none}
 @media (prefers-reduced-motion:reduce){#mn-banner *{animation:none!important}}
+#emblem{position:absolute;left:85px;top:48px;width:494px;height:494px;border-radius:99px;box-shadow:0 18px 44px rgba(10,42,94,.30);animation:wipe 1.6s cubic-bezier(.2,.7,.2,1) both}
+#logoWrap{left:660px;top:92px;width:1170px}
+#slogan{left:660px;width:1170px;top:418px;font-size:64px;gap:26px}
+#slogan i{width:120px;flex:none}
+#emblem{left:30px;top:26px;width:520px;height:520px;border-radius:104px}
+#logoWrap{left:595px;top:66px;width:1295px}
+#slogan{left:595px;width:1295px;top:404px;font-size:76px;gap:30px}
+#slogan i{width:150px;height:6px}
+#logoWrap{left:90px;top:22px;width:1740px}
+#slogan{left:0;width:1920px;top:452px;font-size:74px}
+#slogan{top:466px;font-size:50px;gap:24px}
+#slogan i{width:110px;height:4px}
 </style></head><body>
 <div class="top"><span id="date"></span><span>সিলেট, বাংলাদেশ</span></div>
 <div id="mn-banner"><div id="mn-stage">
@@ -74,7 +86,7 @@ html,body{margin:0;background:#fff}
 (function(){
  var b=document.getElementById('mn-banner'),s=document.getElementById('mn-stage'),l=document.getElementById('logo'),sh=document.getElementById('shine');
  sh.style.webkitMaskImage=sh.style.maskImage='url('+l.src+')';
- function fit(){var k=b.clientWidth/1920;s.style.transform='scale('+k+')';b.style.height=(600*k)+'px';}
+ function fit(){var k=b.clientWidth/1920;s.style.transform='scale('+k+')';b.style.height=(573*k)+'px';}
  fit();addEventListener('resize',fit);
  if(location.search.indexOf('still')>-1)b.classList.add('still');
 })();
