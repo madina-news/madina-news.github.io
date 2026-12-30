@@ -56,6 +56,10 @@ a{color:#0b2a5b;font-weight:700}
     <input id="nImg" placeholder="ছবির লিংক (ঐচ্ছিক)" style="margin:6px 0"><input type="file" id="nFile" accept="image/*,video/*" style="margin:6px 0"><div id="upMsg"></div>
     <textarea id="nBody" placeholder="খবরের বিস্তারিত" rows="6" style="margin:6px 0"></textarea>
     <button id="nSave" style="background:#075e35;color:#fff;padding:12px 22px;border:0;border-radius:12px;font-weight:800">প্রকাশ করুন</button>
+    <h3 style="margin:22px 0 6px">সব খবর</h3>
+    <input id="nSearch" placeholder="শিরোনাম দিয়ে খুঁজুন" style="margin:6px 0">
+    <div class="row"><p class="meta" id="newsCount"></p>
+    <span><button class="ghost small" id="newsPrev">আগের পেজ</button> <span class="meta" id="newsPage"></span> <button class="ghost small" id="newsNext">পরের পেজ</button></span></div>
     <div id="newsList"></div>
   </section>
 </main>
@@ -92,18 +96,33 @@ auth.onAuthStateChanged(function(user){
 document.getElementById("nFile").onchange=async function(){var f=this.files[0];if(!f)return;var m=document.getElementById("upMsg");m.textContent="আপলোড হচ্ছে...";var fd=new FormData();fd.append("file",f);fd.append("upload_preset","madina_news");try{var r=await fetch("https://api.cloudinary.com/v1_1/li6p1lag/auto/upload",{method:"POST",body:fd});var d=await r.json();if(d.secure_url){document.getElementById("nImg").value=d.secure_url;m.textContent="আপলোড হয়েছে";}else m.textContent="আপলোড হয়নি";}catch(e){m.textContent="আপলোড হয়নি";}};
 </script>
 <script>
-(function(){var editId=null;
+(function(){var editId=null,allNews=[],page=0,PER=50;
+function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){var q=document.getElementById('nSearch').value.trim();
+ var list=allNews.filter(function(x){return !q||(x.d.title||'').indexOf(q)>-1||x.id.indexOf(q)>-1});
+ var pages=Math.max(1,Math.ceil(list.length/PER));if(page>=pages)page=pages-1;if(page<0)page=0;
+ document.getElementById('newsCount').textContent='মোট খবর: '+allNews.length+(q?' | খুঁজে পাওয়া: '+list.length:'');
+ document.getElementById('newsPage').textContent='পেজ '+(page+1)+'/'+pages;
+ document.getElementById('newsPrev').disabled=page===0;
+ document.getElementById('newsNext').disabled=page>=pages-1;
+ var h='';list.slice(page*PER,page*PER+PER).forEach(function(x){var d=x.d;
+  h+='<div style="border-top:1px solid #ddd;padding:10px 0"><b>'+esc(d.title)+'</b> '+esc(d.category)+
+  ' <span class="meta">'+x.id+'</span>'+
+  ' <button data-edit="'+x.id+'">সংশোধন</button> <button data-delnews="'+x.id+'">ডিলিট</button></div>';});
+ document.getElementById('newsList').innerHTML=h||'কোনো খবর পাওয়া যায়নি';
+ document.querySelectorAll('[data-delnews]').forEach(function(b){b.onclick=function(){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='নিশ্চিত মুছুন';b.style.background='#b00020';b.style.color='#fff';setTimeout(function(){if(b.isConnected){b.dataset.armed='';b.textContent='ডিলিট';b.style.background='';b.style.color='';}},8000);return;}b.disabled=true;b.textContent='মুছছি...';firebase.firestore().collection('news').doc(b.dataset.delnews).delete().then(loadNews).catch(function(){b.disabled=false;b.dataset.armed='';b.textContent='ডিলিট';b.style.background='';b.style.color='';alert('মোছা হয়নি, আবার চেষ্টা করুন');});};});
+ document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){firebase.firestore().collection('news').doc(b.dataset.edit).get().then(function(doc){var d=doc.data();editId=doc.id;
+  document.getElementById('nTitle').value=d.title||'';document.getElementById('nCat').value=d.category||'সিলেট';
+  document.getElementById('nAuthor').value=d.author||'';document.getElementById('nUpa').value=d.upazila||'';document.getElementById('nImg').value=d.image||'';document.getElementById('nBody').value=d.body||'';window.scrollTo(0,0);});};});
+}
 function loadNews(){if(!window.firebase||!firebase.apps.length)return;
- firebase.firestore().collection('news').limit(100).get().then(function(s){
-  var h='';s.forEach(function(doc){var d=doc.data();
-   h+='<div style="border-top:1px solid #ddd;padding:10px 0"><b>'+(d.title||'')+'</b> '+(d.category||'')+
-   ' <button data-edit="'+doc.id+'">সংশোধন</button> <button data-delnews="'+doc.id+'">ডিলিট</button></div>';});
-  document.getElementById('newsList').innerHTML=h||'এখনো কোনো খবর নেই';
-  document.querySelectorAll('[data-delnews]').forEach(function(b){b.onclick=function(){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='নিশ্চিত মুছুন';b.style.background='#b00020';b.style.color='#fff';setTimeout(function(){if(b.isConnected){b.dataset.armed='';b.textContent='ডিলিট';b.style.background='';b.style.color='';}},8000);return;}b.disabled=true;b.textContent='মুছছি...';firebase.firestore().collection('news').doc(b.dataset.delnews).delete().then(loadNews).catch(function(){b.disabled=false;b.dataset.armed='';b.textContent='ডিলিট';b.style.background='';b.style.color='';alert('মোছা হয়নি, আবার চেষ্টা করুন');});};});
-  document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){firebase.firestore().collection('news').doc(b.dataset.edit).get().then(function(doc){var d=doc.data();editId=doc.id;
-   document.getElementById('nTitle').value=d.title||'';document.getElementById('nCat').value=d.category||'সিলেট';
-   document.getElementById('nAuthor').value=d.author||'';document.getElementById('nUpa').value=d.upazila||'';document.getElementById('nImg').value=d.image||'';document.getElementById('nBody').value=d.body||'';});};});
- });}
+ firebase.firestore().collection('news').get().then(function(s){
+  allNews=[];s.forEach(function(doc){allNews.push({id:doc.id,d:doc.data()})});
+  allNews.sort(function(a,b){var x=a.d.createdAt&&a.d.createdAt.seconds||0,y=b.d.createdAt&&b.d.createdAt.seconds||0;return y-x});
+  render();});}
+document.getElementById('nSearch').oninput=function(){page=0;render()};
+document.getElementById('newsPrev').onclick=function(){page--;render()};
+document.getElementById('newsNext').onclick=function(){page++;render()};
 document.getElementById('nSave').onclick=function(){
  var data={title:document.getElementById('nTitle').value.trim(),author:document.getElementById('nAuthor').value.trim(),category:document.getElementById('nCat').value,
  upazila:document.getElementById('nUpa').value,image:document.getElementById('nImg').value.trim(),body:document.getElementById('nBody').value.trim(),
