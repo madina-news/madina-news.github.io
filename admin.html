@@ -99,7 +99,7 @@ function loadNews(){if(!window.firebase||!firebase.apps.length)return;
    h+='<div style="border-top:1px solid #ddd;padding:10px 0"><b>'+(d.title||'')+'</b> '+(d.category||'')+
    ' <button data-edit="'+doc.id+'">সংশোধন</button> <button data-delnews="'+doc.id+'">ডিলিট</button></div>';});
   document.getElementById('newsList').innerHTML=h||'এখনো কোনো খবর নেই';
-  document.querySelectorAll('[data-delnews]').forEach(function(b){b.onclick=function(){if(confirm('ডিলিট করবেন?'))firebase.firestore().collection('news').doc(b.dataset.delnews).delete().then(loadNews);};});
+  document.querySelectorAll('[data-delnews]').forEach(function(b){b.onclick=function(){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='নিশ্চিত মুছুন';b.style.background='#b00020';b.style.color='#fff';setTimeout(function(){if(b.isConnected){b.dataset.armed='';b.textContent='ডিলিট';b.style.background='';b.style.color='';}},8000);return;}b.disabled=true;b.textContent='মুছছি...';firebase.firestore().collection('news').doc(b.dataset.delnews).delete().then(loadNews).catch(function(){b.disabled=false;b.dataset.armed='';b.textContent='ডিলিট';b.style.background='';b.style.color='';alert('মোছা হয়নি, আবার চেষ্টা করুন');});};});
   document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){firebase.firestore().collection('news').doc(b.dataset.edit).get().then(function(doc){var d=doc.data();editId=doc.id;
    document.getElementById('nTitle').value=d.title||'';document.getElementById('nCat').value=d.category||'সিলেট';
    document.getElementById('nAuthor').value=d.author||'';document.getElementById('nUpa').value=d.upazila||'';document.getElementById('nImg').value=d.image||'';document.getElementById('nBody').value=d.body||'';});};});
